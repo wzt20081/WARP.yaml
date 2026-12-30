@@ -4415,7 +4415,7 @@ async function handleSub(env, url, ua, includeIpv6 = false) {
                 resolveEndpoints(env, ua),
                 readChainNodes(env),
             ]);
-            body = 生成完整配置(wg, masque, [], endpoints, includeIpv6, chainNodes);
+            body = 生成完整配置(wg, masque, vpnGateNodes, endpoints, includeIpv6, chainNodes);
         }
     } catch {
         // 凭证损坏同样不给提示，避免暴露内部状态
