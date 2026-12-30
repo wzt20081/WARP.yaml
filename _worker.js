@@ -1384,7 +1384,7 @@ const PROTOCOL_H2 = "MASQUE_H2";
 /** MASQUE over HTTP/3 协议标签。 */
 const PROTOCOL_H3 = "MASQUE_H3";
 /** 协议固定顺序：决定节点块顺序与节点名顺序。 */
-const PROTOCOL_ORDER = [PROTOCOL_AWG, PROTOCOL_H2, PROTOCOL_H3];
+const PROTOCOL_ORDER = [PROTOCOL_H2, PROTOCOL_AWG, PROTOCOL_H3];
 /** 端口合法区间（含两端）。 */
 const PORT_MIN = 1;
 const PORT_MAX = 65535;
@@ -1617,8 +1617,8 @@ proxy-groups:
   - name: "⚡ 自动选择"
     type: url-test
     url: "https://www.gstatic.com/generate_204"
-    interval: 150
-    tolerance: 50
+    interval: 60
+    tolerance: 100
     proxies: [__NODE_NAMES__]
   # 住宅落地出口：默认首项（0 号）固定「🚀 节点选择」= 不追加落地（沿用 🚀 节点选择 的结果，保持原行为）；
   # 其余成员按「国家代码升序 → 住宅优先于机房 → 序号数值升序」排序后再添加（避免多国节点交错）；
@@ -2496,7 +2496,7 @@ function GetAmneziaWG(dev, endpoint, name = PROTOCOL_AWG) {
         public-key: "${dev.serverPublicKey || WG_SERVER_PUBLIC_KEY}"
         reserved: [${reserved}]
         allowed-ips: ${allowed}
-        persistent-keepalive: 25
+        persistent-keepalive: 15
     amnezia-wg-option: ${awgObfsOption(dev, target)}
     mtu: ${CFG.mtu}
     udp: true
@@ -4415,7 +4415,7 @@ async function handleSub(env, url, ua, includeIpv6 = false) {
                 resolveEndpoints(env, ua),
                 readChainNodes(env),
             ]);
-            body = 生成完整配置(wg, masque, vpnGateNodes, endpoints, includeIpv6, chainNodes);
+            body = 生成完整配置(wg, masque, [], endpoints, includeIpv6, chainNodes);
         }
     } catch {
         // 凭证损坏同样不给提示，避免暴露内部状态
